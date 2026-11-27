@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda de Webinars | IXC Provedor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: painel de trabalho da equipe IXC Provedor — calmo, direto, cada pendência visível.
+IDEA: a agenda de eventos da marca: faixa verde de capa com pílulas do grafismo, calendário de parede, fichas de evento.
+PICTURE: o calendário do mês / a lista de próximos webinars com selos de prazo.
+COLOUR and TYPE: marinho #0B1947, azul #0A2EC4, turquesa #00A4B7; Cabin nos títulos, Montserrat no texto.
+LAYOUT: capa com abas; abaixo, superfície clara com cartões arejados; Organização em duas colunas.
+*/
+:root{color-scheme:light;
+--navy:#0B1947;--blue:#0A2EC4;--teal:#00A4B7;
+--bg:#F4FAFB;--card:#FFFFFF;--ink:#0B1947;--mute:#4F5B7D;--line:#D6EAEE;--soft:#EDF7F9;--teal-d:#008A9A;
+--yel-bg:#FFF5D9;--yel-ink:#7A5300;--yel-bd:#F2B705;
+--red-bg:#FDE6E6;--red-ink:#9B1C1C;--red-bd:#E5484D;
+--ok-bg:#DDF3F6;--ok-ink:#006B78}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cab{font-family:Cabin,Montserrat,system-ui,sans-serif}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* capa */
+.capa{background:linear-gradient(120deg,#00A4B7 0%,#00A4B7 55%,#2FB5C5 100%);color:#fff;position:relative;overflow:hidden}
+.capa .wrap{padding-top:28px;padding-bottom:0;position:relative;z-index:1}
+.capa .pill{position:absolute;border:1.5px solid var(--navy);border-radius:999px;transform:rotate(-28deg);opacity:.35;pointer-events:none}
+.capa .pa{width:520px;height:150px;right:-140px;top:10px}.capa .pb{width:420px;height:120px;right:-220px;top:150px;opacity:.3}
+.tag{display:inline-block;background:var(--navy);color:#fff;font:700 12px Cabin,sans-serif;padding:5px 14px;border-radius:999px}
+.capa h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:14px 0 8px;text-wrap:balance}
+.capa h1 em{font-style:normal;color:var(--navy)}
+.capa .sub{margin:0 0 22px;max-width:620px;color:var(--navy);font-weight:500}
+.abas{display:flex;gap:4px;flex-wrap:wrap}
+.abas a{color:var(--navy);text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font:700 14px Cabin,sans-serif;opacity:.8}
+.abas a:hover{opacity:1;background:rgba(255,255,255,.25)}
+.abas a.on{background:var(--bg);color:var(--ink);opacity:1}
+.abas .lock{font-size:11px;font-weight:600;opacity:.7;margin-left:6px}
+
+main{padding:28px 0 60px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+h2{font-size:22px;margin:0 0 4px;color:var(--navy)}
+h3{font-size:17px;margin:0 0 10px}
+.secao{margin-top:32px}
+
+/* botões e controles */
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:40px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-family:Cabin,sans-serif;font-weight:700}
+.btn.pri:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.ghost{background:transparent}
+.btn.perigo{color:var(--red-ink);border-color:var(--red-bd)}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;color:var(--mute);min-height:34px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(11,25,71,.15)}
+input.in,select.in,textarea.in{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+textarea.in{min-height:110px;resize:vertical;line-height:1.5}
+.busca{flex:1 1 220px;max-width:340px}
+
+/* resumo */
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:24px}
+.resumo .card{padding:16px 18px}
+.resumo b{display:block;font:700 26px/1.15 Cabin,sans-serif;margin-top:2px}
+.resumo .prox b{font-size:18px;line-height:1.3}
+
+/* selos */
+.selo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.selo svg{width:14px;height:14px;flex:none}
+.s-amarelo{background:var(--yel-bg);color:var(--yel-ink);border-color:var(--yel-bd)}
+.s-vermelho{background:var(--red-bg);color:var(--red-ink);border-color:var(--red-bd)}
+.s-atraso{background:var(--red-bg);color:var(--red-ink)}
+.st{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.st[data-s="Concluído"]{background:var(--ok-bg);color:var(--ok-ink);border-color:transparent}
+.st[data-s="Em andamento"]{background:var(--blue);color:#fff;border-color:transparent}
+.st[data-s="Para fazer"]{background:transparent;color:var(--ink)}
+.chip{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+
+/* lista de planejamento */
+.ficha{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;transition:box-shadow .15s}
+.ficha:hover{box-shadow:0 6px 20px rgba(11,25,71,.08)}
+.ficha.amarelo{border-left:5px solid var(--yel-bd)}.ficha.vermelho,.ficha.atraso{border-left:5px solid var(--red-bd)}
+.ficha>button.topo{all:unset;box-sizing:border-box;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:16px 18px;cursor:pointer;border-radius:16px}
+.ficha>button.topo:focus-visible{outline:3px solid var(--teal)}
+.data{text-align:center;border-radius:12px;background:var(--soft);padding:8px 4px;line-height:1.1}
+.data .d{display:block;font:700 26px Cabin,sans-serif}
+.data .m{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
+.data .h{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+.ficha .tit{font:700 17px/1.3 Cabin,sans-serif;display:block}
+.ficha .meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px;align-items:center}
+.ficha .lado{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ficha .seta{color:var(--mute);transition:transform .2s;font-size:14px}
+.ficha.aberta .seta{transform:rotate(180deg)}
+.corpo{padding:0 18px 18px 110px;display:none}
+.ficha.aberta .corpo{display:block;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.aviso{border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.aviso.amarelo{background:var(--yel-bg);color:var(--yel-ink)}
+.aviso.vermelho,.aviso.atraso{background:var(--red-bg);color:var(--red-ink)}
+.aviso b{display:block;margin-bottom:2px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin:0 0 14px}
+.grade div small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.falta{color:var(--red-ink);font-weight:600}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.links a{background:var(--teal);color:#fff!important;text-decoration:none;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px}
+.nota{font-size:13px;color:var(--mute);margin:0 0 12px}
+.nota span{display:inline-block;margin-right:12px}
+.msg{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.msg pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 Montserrat,sans-serif;margin:6px 0 8px}
+.vazio{text-align:center;padding:36px 16px;color:var(--mute)}
+
+/* calendário */
+.cal-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cal-top h3{margin:0;min-width:170px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
+.cal .dow{background:var(--soft);font-size:12px;font-weight:700;color:var(--mute);text-align:center;padding:8px 0}
+.cal .dia{background:var(--card);min-height:104px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.cal .dia.fora{background:var(--soft);color:var(--mute)}
+.cal .dia .n{font-size:12px;font-weight:700}
+.cal .dia.hoje .n{background:var(--teal);color:#fff;border-radius:999px;width:24px;height:24px;display:grid;place-items:center}
+.ev{all:unset;box-sizing:border-box;cursor:pointer;font-size:12px;line-height:1.3;padding:5px 7px;border-radius:8px;background:var(--soft);border-left:4px solid var(--teal);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ev:hover{filter:brightness(.97)}
+.ev.concl{opacity:.6;border-left-color:var(--mute)}
+.ev.amarelo{background:var(--yel-bg);border-left-color:var(--yel-bd);color:var(--yel-ink)}
+.ev.vermelho,.ev.atraso{background:var(--red-bg);border-left-color:var(--red-bd);color:var(--red-ink)}
+.ev:focus-visible{outline:2px solid var(--teal)}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mesLista{margin-top:16px}
+.mesLista button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 4px;border-bottom:1px solid var(--line)}
+.mesLista button:last-child{border-bottom:0}
+
+/* organização */
+.org{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.lista-w{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px}
+.lista-w button.it{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 12px;border-radius:10px;margin-bottom:2px}
+.lista-w button.it:hover{background:var(--soft)}
+.lista-w button.it.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--teal)}
+.lista-w .t{display:block;font-weight:600;font-size:14px;line-height:1.3}
+.lista-w .s{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);margin-top:3px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.dot.amarelo{background:var(--yel-bd)}.dot.vermelho,.dot.atraso{background:var(--red-bd)}.dot.ok{background:var(--teal)}
+.grupo-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:12px 12px 6px}
+
+.ed fieldset{border:0;padding:0;margin:0 0 22px}
+.ed legend{font:700 16px Cabin,sans-serif;padding:0 0 10px;border-bottom:1px solid var(--line);width:100%;margin-bottom:14px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo.cheio{grid-column:1/-1}
+.campo>span{font-size:12px;font-weight:700;color:var(--mute)}
+.campo>span .req{color:var(--red-ink)}
+.aviso-cs{background:var(--soft);border-radius:12px;padding:10px 14px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.barra-salvar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);margin:0 -20px;padding:14px 20px;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ok-msg{font-size:13px;font-weight:600;color:var(--ok-ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.chk-grupo{margin-bottom:14px}
+.chk-grupo label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px}
+.chk-grupo label input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal);flex:none}
+.chk-grupo .etq{font-size:11px;color:var(--mute);margin-left:4px;white-space:nowrap}
+.chk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.barra{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--teal);border-radius:999px}
+
+/* visão geral */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.kpis b{display:block;font:800 clamp(28px,4vw,36px)/1.1 Montserrat,sans-serif;margin-top:4px}
+.pres{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 60px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pres .trilho{height:14px;background:var(--soft);border-radius:999px;position:relative;overflow:hidden}
+.pres .trilho i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--teal)}
+.pres .trilho i.cli{background:var(--blue)}
+.restrito{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mute);margin-bottom:18px}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+.copiar-area{width:100%;min-height:160px;margin-top:10px;font:12px/1.4 ui-monospace,monospace}
+
+@media(max-width:860px){.org{grid-template-columns:1fr}.lista-w{position:static;max-height:320px}}
+@media(max-width:600px){
+ .capa .pill{display:none}
+ .resumo{grid-template-columns:1fr 1fr;gap:10px}.resumo .prox{grid-column:1/-1}.resumo .card{padding:12px 14px}
+ .ficha>button.topo{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:14px}
+ .ficha .lado{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap}
+ .ficha .seta{display:none}
+ .corpo{padding:0 14px 16px}
+ .data .d{font-size:22px}
+ .campos{grid-template-columns:1fr}
+ .cal .dia{min-height:56px;padding:4px}
+ .cal .ev{font-size:0;padding:0;height:8px;border-left-width:0;border-radius:4px;background:var(--teal)}
+ .cal .ev.amarelo{background:var(--yel-bd)}.cal .ev.vermelho,.cal .ev.atraso{background:var(--red-bd)}.cal .ev.concl{background:var(--mute)}
+ .pres{grid-template-columns:1fr 52px}.pres .trilho{grid-column:1/-1;grid-row:2}
+ table{font-size:13px}
+}
+
+.vazio-ok{color:var(--mute);font-size:14px}
+.rodape{margin-top:36px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="capa">
+ <span class="pill pa"></span><span class="pill pb"></span>
+ <div class="wrap" style="padding-bottom:28px">
+  <span class="tag">IXC Provedor · Webinars</span>
+  <h1>Agenda de <em>Webinars</em></h1>
+  <p class="sub" style="margin-bottom:0">Datas, horários e links de inscrição dos webinars do IXC Provedor. Consulte antes de atender o cliente.</p>
+ </div>
+</header>
+<main class="wrap">
+ <div class="resumo" id="resumo"></div>
+ <div class="row" style="margin-bottom:16px">
+  <div class="seg" id="vista"><button data-v="lista" class="on">Lista</button><button data-v="calendario">Calendário</button></div>
+  <div class="seg" id="filtro"><button data-f="proximos" class="on">Próximos</button><button data-f="anteriores">Anteriores</button><button data-f="todos">Todos</button></div>
+  <input class="in busca" id="busca" placeholder="Buscar tema ou apresentador" aria-label="Buscar">
+ </div>
+ <div id="plan-lista"></div>
+ <div id="plan-cal" hidden></div>
+ <p class="rodape">Agenda atualizada em <b>27/11/2026</b>. Horários de Brasília. * horário a confirmar.</p>
+</main>
+<script>
+{
+const W=[{"data": "2026-07-15", "hora": "09:00", "hora_confirmada": true, "titulo": "Redes em Foco | Novas Funcionalidades e Atualizações Técnicas", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Fernando Pavão e Luan Huppes", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-08-12", "hora": "09:00", "hora_confirmada": true, "titulo": "Split Payment e Reforma Tributária: o que muda para a sua empresa a partir de agora", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Cristina Gross e Matheus Azevedo", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-09-16", "hora": "09:00", "hora_confirmada": true, "titulo": "Inmap | Da Retenção à Satisfação: como configurar e usar o Health Score no Inmap Sales", "plataforma": "YouTube", "publico": "Apenas clientes", "apresentadores": "Bruna Narcizo e Alexsandra Boita", "status": "Concluído", "link_acesso": "", "link": "https://www.youtube.com/live/iF-f8j-uQ8A"}, {"data": "2026-09-30", "hora": "09:00", "hora_confirmada": true, "titulo": "Cadu: Central de Atendimento do Usuário", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Gabriel Santos e Daniela", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-10-14", "hora": "09:00", "hora_confirmada": true, "titulo": "Como o IXC Assina e o IXC Provedor aceleram a entrada de novos assinantes", "plataforma": "YouTube", "publico": "Público", "apresentadores": "Lucas Pereira e Dhieizi", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-10-28", "hora": "09:00", "hora_confirmada": true, "titulo": "IXIA: Assistente de Inteligência Artificial do IXC Provedor", "plataforma": "YouTube", "publico": "Público", "apresentadores": "Alexandre e Julia", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-11-11", "hora": "09:00", "hora_confirmada": true, "titulo": "Inmap Service | Região de Manutenção no Inmap Service - Tudo o que Você Precisa Saber", "plataforma": "YouTube", "publico": "Público", "apresentadores": "Camila Maas e Ezequiel", "status": "Concluído", "link_acesso": "https://lps.ixcprovedor.com.br/webinars/regiao-de-manutencao-inmap-service/", "link": ""}, {"data": "2026-11-25", "hora": "09:00", "hora_confirmada": true, "titulo": "Webinar Alloyal: Saia da guerra de preço: como fidelizar seus clientes sem depender de desconto", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Parceiros e Juliane Bee", "status": "Concluído", "link_acesso": "https://lps.ixcprovedor.com.br/webinars/2/", "link": ""}, {"data": "2026-12-04", "hora": "09:00", "hora_confirmada": true, "titulo": "Retrospectiva IXC Provedor", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Daniela Martinelli e Bruna Biecoski", "status": "Em andamento", "link_acesso": "https://lps.ixcprovedor.com.br/webinars/1/", "link": ""}, {"data": "2026-12-15", "hora": "09:00", "hora_confirmada": true, "titulo": "CBS e IBS no Simples Nacional: Entenda as mudanças da NT 2026.005", "plataforma": "", "publico": "", "apresentadores": "Cristina e Charles", "status": "Para fazer", "link_acesso": "", "link": ""}, {"data": "2027-01-13", "hora": "09:00", "hora_confirmada": false, "titulo": "Domine o Modo Avançado do Query Builder", "plataforma": "", "publico": "", "apresentadores": "", "status": "Para fazer", "link_acesso": "", "link": ""}, {"data": "2027-03-10", "hora": "09:00", "hora_confirmada": false, "titulo": "Central de Ajuda do IXC Provedor", "plataforma": "", "publico": "", "apresentadores": "", "status": "", "link_acesso": "", "link": ""}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const https=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES_L=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const p2=x=>(x<10?'0':'')+x;
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const hoje=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const dias=s=>{const d=parse(s);return d?Math.round((d-hoje())/864e5):null};
+const br=s=>{const d=typeof s==='string'?parse(s):s;return d?p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear():''};
+const quando=n=>n===0?'hoje':n===1?'amanhã':'em '+n+' dias';
+const plat=w=>[w.plataforma,w.publico].filter(Boolean).join(' · ')||'Plataforma a definir';
+const passou=w=>dias(w.data)<0;
+const S={vista:'lista',filtro:'proximos',q:'',mes:null,abertas:{}};
+W.forEach((w,i)=>w.id='w'+i);
+const ord=a=>a.slice().sort((x,y)=>x.data<y.data?-1:1);
+function resumo(){const f=ord(W.filter(w=>!passou(w)));const p=f[0];
+ $('#resumo').innerHTML='<div class="card prox"><span class="muted small">Próximo webinar</span><b>'+(p?esc(p.titulo):'Nenhum agendado')+'</b>'+(p?'<span class="small muted">'+br(p.data)+' às '+esc(p.hora)+' · '+quando(dias(p.data))+'</span>':'')+'</div><div class="card"><span class="muted small">Próximos</span><b>'+f.length+'</b><span class="small muted">webinars agendados</span></div><div class="card"><span class="muted small">Já realizados</span><b>'+W.filter(passou).length+'</b><span class="small muted">desde julho de 2026</span></div>'}
+function ficha(w){const d=parse(w.data);const ab=!!S.abertas[w.id];const lk=[['link_acesso','Inscrição / LP'],['link','Transmissão']].filter(c=>https(w[c[0]]));
+ return '<article class="ficha'+(ab?' aberta':'')+'" id="f-'+w.id+'"><button class="topo" type="button" data-act="ficha" data-id="'+w.id+'" aria-expanded="'+ab+'"><span class="data"><span class="d">'+p2(d.getDate())+'</span><span class="m">'+MESES[d.getMonth()]+' '+String(d.getFullYear()).slice(2)+'</span><span class="h">'+esc(w.hora)+(w.hora_confirmada?'':'*')+'</span></span><span><span class="tit">'+esc(w.titulo)+'</span><span class="meta"><span class="chip">'+esc(plat(w))+'</span><span class="small muted">'+esc(w.apresentadores||'Apresentadores a definir')+'</span></span></span><span class="lado">'+(passou(w)?'<span class="st" data-s="Concluído">Realizado</span>':'<span class="st" data-s="Para fazer">'+quando(dias(w.data)).replace(/^./,c=>c.toUpperCase())+'</span>')+'<span class="seta">▾</span></span></button><div class="corpo"><div class="grade"><div><small>Data e horário</small>'+SEM[d.getDay()]+', '+br(w.data)+' às '+esc(w.hora)+(w.hora_confirmada?'':' (a confirmar)')+'</div><div><small>Plataforma</small>'+esc(plat(w))+'</div><div><small>Apresentadores</small>'+esc(w.apresentadores||'A definir')+'</div></div>'+(lk.length?'<div class="links">'+lk.map(c=>'<a href="'+esc(https(w[c[0]]))+'" target="_blank" rel="noopener">'+c[1]+'</a>').join('')+'</div>':'<p class="nota">Link de inscrição ainda não disponível.</p>')+'</div></article>'}
+function lista(){const q=S.q;let l=W.filter(w=>(S.filtro==='todos'||(S.filtro==='proximos'?!passou(w):passou(w)))&&(!q||(w.titulo+' '+w.apresentadores).toLowerCase().includes(q)));l=ord(l);if(S.filtro==='anteriores')l.reverse();
+ $('#plan-lista').innerHTML=l.length?l.map(ficha).join(''):'<div class="card vazio">Nada por aqui com este filtro.</div>'}
+function cal(){if(!S.mes){const t=hoje();S.mes=new Date(t.getFullYear(),t.getMonth(),1)}const m=S.mes,ini=new Date(m.getFullYear(),m.getMonth(),1-m.getDay());const por={};
+ W.filter(w=>!S.q||(w.titulo+' '+w.apresentadores).toLowerCase().includes(S.q)).forEach(w=>(por[w.data]=por[w.data]||[]).push(w));
+ const tot=Math.ceil((m.getDay()+new Date(m.getFullYear(),m.getMonth()+1,0).getDate())/7)*7;const th=iso(hoje());
+ let g='<div class="cal">'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>'<div class="dow">'+d+'</div>').join('');
+ for(let i=0;i<tot;i++){const d=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+i);const k=iso(d);g+='<div class="dia'+(d.getMonth()!==m.getMonth()?' fora':'')+(k===th?' hoje':'')+'"><span class="n">'+d.getDate()+'</span>'+(por[k]||[]).map(w=>'<button class="ev'+(passou(w)?' concl':'')+'" type="button" data-act="ver" data-id="'+w.id+'" title="'+esc(w.titulo)+'">'+esc(w.hora+' '+w.titulo)+'</button>').join('')+'</div>'}
+ g+='</div>';const doMes=ord(W.filter(w=>{const d=parse(w.data);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()}));
+ $('#plan-cal').innerHTML='<div class="card"><div class="cal-top"><button class="btn" type="button" data-act="mes" data-d="-1" aria-label="Mês anterior">‹</button><h3>'+MESES_L[m.getMonth()].replace(/^./,c=>c.toUpperCase())+' de '+m.getFullYear()+'</h3><button class="btn" type="button" data-act="mes" data-d="1" aria-label="Próximo mês">›</button><span class="spacer"></span><button class="btn ghost" type="button" data-act="mes" data-d="0">Hoje</button></div>'+g+'<div class="legenda"><span><i style="background:var(--teal)"></i>Agendado</span><span><i style="background:var(--mute)"></i>Realizado</span></div><div class="mesLista">'+(doMes.length?doMes.map(w=>{const d=parse(w.data);return '<button type="button" data-act="ver" data-id="'+w.id+'"><span class="data"><span class="d" style="font-size:20px">'+p2(d.getDate())+'</span><span class="m">'+SEM[d.getDay()].slice(0,3)+'</span></span><span><b class="cab">'+esc(w.titulo)+'</b><br><span class="small muted">'+esc(w.hora)+' · '+esc(plat(w))+'</span></span><span></span></button>'}).join(''):'<p class="muted small">Nenhum webinar neste mês.</p>')+'</div></div>'}
+function render(){resumo();document.querySelectorAll('#vista button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.vista));document.querySelectorAll('#filtro button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.filtro));$('#filtro').hidden=S.vista==='calendario';$('#plan-lista').hidden=S.vista!=='lista';$('#plan-cal').hidden=S.vista!=='calendario';if(S.vista==='lista')lista();else cal()}
+$('#vista').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.vista=b.dataset.v;render()}});
+$('#filtro').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.filtro=b.dataset.f;render()}});
+$('#busca').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id;
+ if(b.dataset.act==='ficha'){S.abertas[id]=!S.abertas[id];document.getElementById('f-'+id).classList.toggle('aberta',S.abertas[id]);b.setAttribute('aria-expanded',S.abertas[id])}
+ if(b.dataset.act==='ver'){const w=W.find(x=>x.id===id);S.vista='lista';S.filtro=passou(w)?'anteriores':'proximos';S.abertas[id]=true;render();document.getElementById('f-'+id).scrollIntoView({behavior:'smooth',block:'center'})}
+ if(b.dataset.act==='mes'){const d=+b.dataset.d,t=hoje();S.mes=d?new Date(S.mes.getFullYear(),S.mes.getMonth()+d,1):new Date(t.getFullYear(),t.getMonth(),1);cal()}});
+render();
+}
+</script>
+</body>
+</html>
