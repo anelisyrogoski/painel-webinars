@@ -230,7 +230,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <main class="wrap">
  <div class="resumo" id="resumo"></div>
  <div class="row" style="margin-bottom:16px">
-  <div class="seg" id="vista"><button data-v="lista" class="on">Lista</button><button data-v="calendario">Calendário</button></div>
+  <div class="seg" id="vista"><button data-v="lista">Lista</button><button data-v="calendario" class="on">Calendário</button></div>
   <div class="seg" id="filtro"><button data-f="proximos" class="on">Próximos</button><button data-f="anteriores">Anteriores</button><button data-f="todos">Todos</button></div>
   <input class="in busca" id="busca" placeholder="Buscar tema ou apresentador" aria-label="Buscar">
  </div>
@@ -257,7 +257,7 @@ const quando=n=>n===0?'hoje':n===1?'amanhã':'em '+n+' dias';
 const plat=w=>[w.plataforma,w.publico].filter(Boolean).join(' · ')||'Plataforma a definir';
 const passou=w=>dias(w.data)<0;
 const PAINEL='https://claude.ai/artifact/BVnK6Wb1Zc8SNKh1j78MJu';
-const S={vista:'lista',filtro:'proximos',q:'',mes:null,abertas:{}};
+const S={vista:'calendario',filtro:'proximos',q:'',mes:null,abertas:{}};
 W.forEach((w,i)=>w.id='w'+i);
 const ord=a=>a.slice().sort((x,y)=>x.data<y.data?-1:1);
 function resumo(){const f=ord(W.filter(w=>!passou(w)));const p=f[0];
