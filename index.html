@@ -8,14 +8,14 @@
 <style>
 /*
 VOICE: painel de trabalho da equipe IXC Provedor — calmo, direto, cada pendência visível.
-IDEA: a agenda de eventos da marca: faixa verde de capa com pílulas do grafismo, calendário de parede, fichas de evento.
+IDEA: a agenda de eventos da marca: capa azul-escuro com pílulas do grafismo, calendário de parede, fichas de evento.
 PICTURE: o calendário do mês / a lista de próximos webinars com selos de prazo.
 COLOUR and TYPE: marinho #0B1947, azul #0A2EC4, turquesa #00A4B7; Cabin nos títulos, Montserrat no texto.
 LAYOUT: capa com abas; abaixo, superfície clara com cartões arejados; Organização em duas colunas.
 */
 :root{color-scheme:light;
 --navy:#0B1947;--blue:#0A2EC4;--teal:#00A4B7;
---bg:#F4FAFB;--card:#FFFFFF;--ink:#0B1947;--mute:#4F5B7D;--line:#D6EAEE;--soft:#EDF7F9;--teal-d:#008A9A;
+--bg:#F3F6FB;--card:#FFFFFF;--ink:#0B1947;--mute:#56618A;--line:#DFE5F1;--soft:#EEF2FA;--teal-l:#7FD6E0;--teal-d:#008A9A;
 --yel-bg:#FFF5D9;--yel-ink:#7A5300;--yel-bd:#F2B705;
 --red-bg:#FDE6E6;--red-ink:#9B1C1C;--red-bd:#E5484D;
 --ok-bg:#DDF3F6;--ok-ink:#006B78}
@@ -31,17 +31,17 @@ button{cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 
 /* capa */
-.capa{background:linear-gradient(120deg,#00A4B7 0%,#00A4B7 55%,#2FB5C5 100%);color:#fff;position:relative;overflow:hidden}
+.capa{background:radial-gradient(120% 140% at 100% 0%,#1A2F86 0%,var(--navy) 55%);color:#fff;position:relative;overflow:hidden}
 .capa .wrap{padding-top:28px;padding-bottom:0;position:relative;z-index:1}
-.capa .pill{position:absolute;border:1.5px solid var(--navy);border-radius:999px;transform:rotate(-28deg);opacity:.35;pointer-events:none}
+.capa .pill{position:absolute;border:1.5px solid var(--teal);border-radius:999px;transform:rotate(-28deg);opacity:.5;pointer-events:none}
 .capa .pa{width:520px;height:150px;right:-140px;top:10px}.capa .pb{width:420px;height:120px;right:-220px;top:150px;opacity:.3}
-.tag{display:inline-block;background:var(--navy);color:#fff;font:700 12px Cabin,sans-serif;padding:5px 14px;border-radius:999px}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.35);color:#fff;font:600 12px Montserrat,sans-serif;padding:5px 12px;border-radius:999px}
 .capa h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:14px 0 8px;text-wrap:balance}
-.capa h1 em{font-style:normal;color:var(--navy)}
-.capa .sub{margin:0 0 22px;max-width:620px;color:var(--navy);font-weight:500}
+.capa h1 em{font-style:normal;color:var(--teal)}
+.capa .sub{margin:0 0 22px;max-width:620px;color:rgba(255,255,255,.82);font-size:16px}
 .abas{display:flex;gap:4px;flex-wrap:wrap}
-.abas a{color:var(--navy);text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font:700 14px Cabin,sans-serif;opacity:.8}
-.abas a:hover{opacity:1;background:rgba(255,255,255,.25)}
+.abas a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font:700 14px Cabin,sans-serif;opacity:.8}
+.abas a:hover{opacity:1;background:rgba(255,255,255,.08)}
 .abas a.on{background:var(--bg);color:var(--ink);opacity:1}
 .abas .lock{font-size:11px;font-weight:600;opacity:.7;margin-left:6px}
 
@@ -65,7 +65,7 @@ h3{font-size:17px;margin:0 0 10px}
 .btn.perigo{color:var(--red-ink);border-color:var(--red-bd)}
 .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;color:var(--mute);min-height:34px}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(11,25,71,.15)}
+.seg button.on{background:var(--navy);color:#fff}
 input.in,select.in,textarea.in{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
 textarea.in{min-height:110px;resize:vertical;line-height:1.5}
 .busca{flex:1 1 220px;max-width:340px}
@@ -94,10 +94,10 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.5}
 .ficha.amarelo{border-left:5px solid var(--yel-bd)}.ficha.vermelho,.ficha.atraso{border-left:5px solid var(--red-bd)}
 .ficha>button.topo{all:unset;box-sizing:border-box;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:16px 18px;cursor:pointer;border-radius:16px}
 .ficha>button.topo:focus-visible{outline:3px solid var(--teal)}
-.data{text-align:center;border-radius:12px;background:var(--soft);padding:8px 4px;line-height:1.1}
+.data{text-align:center;border-radius:14px;background:var(--navy);color:#fff;padding:8px 4px;line-height:1.1}
 .data .d{display:block;font:700 26px Cabin,sans-serif}
-.data .m{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
-.data .h{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+.data .m{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--teal-l);letter-spacing:.04em}
+.data .h{display:block;font-size:11px;color:rgba(255,255,255,.75);margin-top:3px}
 .ficha .tit{font:700 17px/1.3 Cabin,sans-serif;display:block}
 .ficha .meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px;align-items:center}
 .ficha .lado{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -131,9 +131,9 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.5}
 .cal .dia.fora{background:var(--soft);color:var(--mute)}
 .cal .dia .n{font-size:12px;font-weight:700}
 .cal .dia.hoje .n{background:var(--teal);color:#fff;border-radius:999px;width:24px;height:24px;display:grid;place-items:center}
-.ev{all:unset;box-sizing:border-box;cursor:pointer;font-size:12px;line-height:1.3;padding:5px 7px;border-radius:8px;background:var(--soft);border-left:4px solid var(--teal);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ev{all:unset;box-sizing:border-box;cursor:pointer;font-size:12px;line-height:1.3;padding:5px 7px;border-radius:8px;background:var(--navy);color:#fff;border-left:4px solid var(--teal);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ev:hover{filter:brightness(.97)}
-.ev.concl{opacity:.6;border-left-color:var(--mute)}
+.ev.concl{background:#C9D1E4;color:var(--navy);border-left-color:var(--mute)}
 .ev.amarelo{background:var(--yel-bg);border-left-color:var(--yel-bd);color:var(--yel-ink)}
 .ev.vermelho,.ev.atraso{background:var(--red-bg);border-left-color:var(--red-bd);color:var(--red-ink)}
 .ev:focus-visible{outline:2px solid var(--teal)}
@@ -204,8 +204,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
  .data .d{font-size:22px}
  .campos{grid-template-columns:1fr}
  .cal .dia{min-height:56px;padding:4px}
- .cal .ev{font-size:0;padding:0;height:8px;border-left-width:0;border-radius:4px;background:var(--teal)}
- .cal .ev.amarelo{background:var(--yel-bd)}.cal .ev.vermelho,.cal .ev.atraso{background:var(--red-bd)}.cal .ev.concl{background:var(--mute)}
+ .cal .ev{font-size:0;padding:0;height:8px;border-left-width:0;border-radius:4px;background:var(--navy)}
+ .cal .ev.amarelo{background:var(--yel-bd)}.cal .ev.vermelho,.cal .ev.atraso{background:var(--red-bd)}.cal .ev.concl{background:#C9D1E4;box-shadow:inset 0 0 0 1px var(--mute)}
  .pres{grid-template-columns:1fr 52px}.pres .trilho{grid-column:1/-1;grid-row:2}
  table{font-size:13px}
 }
@@ -232,7 +232,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
  </div>
  <div id="plan-lista"></div>
  <div id="plan-cal" hidden></div>
- <p class="rodape">Agenda atualizada em <b>27/11/2026</b>. Horários de Brasília. * horário a confirmar.</p>
+ <p class="rodape">Agenda atualizada em <b>30/11/2026</b>. Horários de Brasília. * horário a confirmar.</p>
 </main>
 <script>
 {
@@ -267,7 +267,7 @@ function cal(){if(!S.mes){const t=hoje();S.mes=new Date(t.getFullYear(),t.getMon
  let g='<div class="cal">'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>'<div class="dow">'+d+'</div>').join('');
  for(let i=0;i<tot;i++){const d=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+i);const k=iso(d);g+='<div class="dia'+(d.getMonth()!==m.getMonth()?' fora':'')+(k===th?' hoje':'')+'"><span class="n">'+d.getDate()+'</span>'+(por[k]||[]).map(w=>'<button class="ev'+(passou(w)?' concl':'')+'" type="button" data-act="ver" data-id="'+w.id+'" title="'+esc(w.titulo)+'">'+esc(w.hora+' '+w.titulo)+'</button>').join('')+'</div>'}
  g+='</div>';const doMes=ord(W.filter(w=>{const d=parse(w.data);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()}));
- $('#plan-cal').innerHTML='<div class="card"><div class="cal-top"><button class="btn" type="button" data-act="mes" data-d="-1" aria-label="Mês anterior">‹</button><h3>'+MESES_L[m.getMonth()].replace(/^./,c=>c.toUpperCase())+' de '+m.getFullYear()+'</h3><button class="btn" type="button" data-act="mes" data-d="1" aria-label="Próximo mês">›</button><span class="spacer"></span><button class="btn ghost" type="button" data-act="mes" data-d="0">Hoje</button></div>'+g+'<div class="legenda"><span><i style="background:var(--teal)"></i>Agendado</span><span><i style="background:var(--mute)"></i>Realizado</span></div><div class="mesLista">'+(doMes.length?doMes.map(w=>{const d=parse(w.data);return '<button type="button" data-act="ver" data-id="'+w.id+'"><span class="data"><span class="d" style="font-size:20px">'+p2(d.getDate())+'</span><span class="m">'+SEM[d.getDay()].slice(0,3)+'</span></span><span><b class="cab">'+esc(w.titulo)+'</b><br><span class="small muted">'+esc(w.hora)+' · '+esc(plat(w))+'</span></span><span></span></button>'}).join(''):'<p class="muted small">Nenhum webinar neste mês.</p>')+'</div></div>'}
+ $('#plan-cal').innerHTML='<div class="card"><div class="cal-top"><button class="btn" type="button" data-act="mes" data-d="-1" aria-label="Mês anterior">‹</button><h3>'+MESES_L[m.getMonth()].replace(/^./,c=>c.toUpperCase())+' de '+m.getFullYear()+'</h3><button class="btn" type="button" data-act="mes" data-d="1" aria-label="Próximo mês">›</button><span class="spacer"></span><button class="btn ghost" type="button" data-act="mes" data-d="0">Hoje</button></div>'+g+'<div class="legenda"><span><i style="background:var(--navy)"></i>Agendado</span><span><i style="background:#C9D1E4;box-shadow:inset 0 0 0 1px var(--mute)"></i>Realizado</span></div><div class="mesLista">'+(doMes.length?doMes.map(w=>{const d=parse(w.data);return '<button type="button" data-act="ver" data-id="'+w.id+'"><span class="data"><span class="d" style="font-size:20px">'+p2(d.getDate())+'</span><span class="m">'+SEM[d.getDay()].slice(0,3)+'</span></span><span><b class="cab">'+esc(w.titulo)+'</b><br><span class="small muted">'+esc(w.hora)+' · '+esc(plat(w))+'</span></span><span></span></button>'}).join(''):'<p class="muted small">Nenhum webinar neste mês.</p>')+'</div></div>'}
 function render(){resumo();document.querySelectorAll('#vista button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.vista));document.querySelectorAll('#filtro button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.filtro));$('#filtro').hidden=S.vista==='calendario';$('#plan-lista').hidden=S.vista!=='lista';$('#plan-cal').hidden=S.vista!=='calendario';if(S.vista==='lista')lista();else cal()}
 $('#vista').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.vista=b.dataset.v;render()}});
 $('#filtro').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.filtro=b.dataset.f;render()}});
