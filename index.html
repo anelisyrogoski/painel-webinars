@@ -251,6 +251,50 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .vazio-ok{color:var(--mute);font-size:14px}
 .rodape{margin-top:36px;font-size:12px;color:rgba(255,255,255,.72)}
 .rodape b{color:#fff}
+/* política de atribuições: botão flutuante e quadro */
+.pol-fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--teal);color:#fff;padding:0 18px 0 14px;height:56px;font:700 14px Cabin,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .15s,background .15s}
+.pol-fab:hover{background:var(--teal-d);transform:translateY(-2px)}
+.pol-fab svg{width:26px;height:26px;flex:none}
+.pol-fab .pol-ponto{position:absolute;top:6px;left:38px;width:12px;height:12px;border-radius:50%;background:var(--red-bd);border:2px solid #fff}
+.pol-fab[aria-expanded="true"]{background:var(--navy);box-shadow:0 0 0 2px var(--teal),0 10px 26px rgba(0,0,0,.35)}
+.pol-dica{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:15;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.25);max-width:240px}
+.pol-dica::after{content:"";position:absolute;right:28px;bottom:-6px;width:12px;height:12px;background:#fff;transform:rotate(45deg)}
+.pol-quadro{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:16;width:min(480px,calc(100vw - 32px));max-height:min(78vh,760px);display:flex;flex-direction:column;background:var(--card);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;animation:in .18s ease}
+.pol-quadro.cheio{width:min(980px,calc(100vw - 32px));max-height:calc(100vh - 120px)}
+.pol-cab{background:radial-gradient(120% 140% at 100% 0%,#1A2F86 0%,var(--navy) 60%);color:#fff;padding:16px 18px 14px;display:flex;gap:12px;align-items:flex-start}
+.pol-cab svg{width:30px;height:30px;flex:none;color:var(--teal-l);margin-top:2px}
+.pol-cab h2{color:#fff;font-size:18px;line-height:1.25;margin:0;text-wrap:balance}
+.pol-cab .pol-ver{font-size:12px;color:rgba(255,255,255,.75);margin-top:4px}
+.pol-cab .acoes{margin-left:auto;display:flex;gap:6px}
+.pol-cab .acoes button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;font-size:16px;line-height:1}
+.pol-cab .acoes button:hover{background:var(--teal);border-color:var(--teal)}
+.pol-abas{display:flex;gap:4px;padding:8px 12px 0;background:var(--soft);border-bottom:1px solid var(--line)}
+.pol-abas button{border:0;background:transparent;padding:9px 14px;border-radius:10px 10px 0 0;font:700 13px Cabin,sans-serif;color:var(--mute)}
+.pol-abas button.on{background:var(--card);color:var(--ink);box-shadow:inset 0 -3px 0 var(--teal)}
+.pol-corpo{overflow:auto;padding:16px 20px 20px;flex:1;font-size:14px;line-height:1.6}
+.pol-doc h3{font:700 16px Cabin,sans-serif;color:var(--navy);margin:20px 0 8px}
+.pol-doc ul{margin:0;padding-left:20px}.pol-doc li{margin-bottom:6px}
+.pol-lead{font-size:15px;margin:0 0 4px}
+.pol-time{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}
+.pol-time h4{margin:0;font:700 15px Cabin,sans-serif;color:var(--navy)}
+.pol-papel{margin:2px 0 8px;font-size:13px;color:var(--mute)}
+.pol-time dl{margin:0;display:grid;gap:6px}
+.pol-time dt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal-d)}
+.pol-time dd{margin:0}
+.pol-quadro.cheio .pol-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pol-pe{border-top:1px solid var(--line);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card)}
+.pol-pe .ok{font-size:13px;font-weight:700;color:var(--ok-ink)}
+.pol-pe .nota{margin:0;font-size:12px}
+.pol-log table{font-size:13px}
+.pol-log .resumo-log{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pol-log .acesso{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:16px}
+.pol-log .acesso h4{margin:0 0 6px;font:700 14px Cabin,sans-serif}
+.pol-log .pessoa{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+.pol-log .hits button{all:unset;cursor:pointer;display:block;padding:6px 8px;border-radius:8px;font-size:13px}
+.pol-log .hits button:hover{background:#fff}
+@media(max-width:600px){.pol-fab{padding:0;width:56px;justify-content:center}.pol-fab .txt{display:none}.pol-fab .pol-ponto{left:auto;right:6px}.pol-quadro,.pol-quadro.cheio{right:16px;left:16px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 110px)}.pol-quadro.cheio .pol-times{display:block}}
+.pol-pe a{background:var(--teal);color:#fff;text-decoration:none;font:700 13px Cabin,sans-serif;padding:8px 16px;border-radius:999px}
+.pol-pe a:hover{background:var(--teal-d)}
 </style>
 </head>
 <body>
@@ -274,6 +318,148 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
  <div id="plan-cal" hidden></div>
  <p class="rodape">Agenda atualizada em <b>02/12/2026</b>. Horários de Brasília. * horário a confirmar.</p>
 </main>
+<button class="pol-fab" id="pol-fab" type="button" aria-expanded="false" aria-controls="pol-quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 15.5h7M8.5 9.5h3"/></svg><span class="txt">Política dos webinars</span></button>
+<div class="pol-quadro" id="pol-quadro" role="dialog" aria-modal="false" aria-labelledby="pol-tit" hidden>
+ <div class="pol-cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 15.5h7M8.5 9.5h3"/></svg><div><h2 id="pol-tit">Política de atribuições e responsabilidades dos webinars</h2><div class="pol-ver">Versão 1.0 · vigente desde 02/12/2026</div></div>
+  <div class="acoes"><button type="button" id="pol-cheio" aria-label="Ampliar o quadro" title="Ampliar">⤢</button><button type="button" id="pol-fechar" aria-label="Fechar a política" title="Fechar">✕</button></div></div>
+ <div class="pol-corpo" id="pol-corpo">
+<div class="pol-doc" id="pol-doc">
+ <p class="pol-lead">Esta política define quem faz o quê em cada webinar do IXC Provedor, por que cada etapa importa e onde cada informação fica registrada no painel. Ela vale para todas as equipes que participam dos webinars.</p>
+
+ <h3>1. Princípios</h3>
+ <ul>
+  <li><b>O painel é a fonte única de informação.</b> O que não está no Painel de Webinars não está combinado. Datas, links, artes e avisos são registrados aqui, e não em mensagens soltas.</li>
+  <li><b>Padrão de agenda:</b> quartas-feiras às 9h, horário de Brasília. Evite marcar webinars com 3 dias ou menos de diferença entre eles e intervalos maiores que 6 semanas.</li>
+  <li><b>Formato:</b> datas em dd/mm/aaaa e horários de Brasília. Nos textos, escreva sempre “o IXC Provedor”.</li>
+  <li><b>Agenda pública:</b> a página aberta aos colegas mostra só data, horário, título, plataforma, público, apresentadores e os links de inscrição e transmissão. Cartão do Jira, briefing, links do Drive, artes, avisos e métricas nunca vão para a agenda pública.</li>
+ </ul>
+
+ <h3>2. Responsabilidades por equipe</h3>
+ <div class="pol-times">
+
+ <section class="pol-time">
+  <h4>Performance operacional (POP)</h4>
+  <p class="pol-papel">Coordena o webinar do começo ao fim.</p>
+  <dl>
+   <dt>O que faz</dt>
+   <dd>Define data, tema e título. Cadastra o webinar no painel com plataforma, público, apresentadores e cartão do Jira. Envia o briefing ao Marketing e dá suporte às equipes durante a organização. Cria a landing page de inscrição. Testa a integração Zoom → YouTube no ensaio. Durante a transmissão, modera os chats do Zoom e do YouTube e centraliza as perguntas. Depois do evento, muda o status para Concluído.</dd>
+   <dt>Por quê</dt>
+   <dd>Sem o cadastro completo, o painel não gera alertas de prazo, o Marketing fica sem briefing e a agenda pública fica desatualizada.</dd>
+   <dt>Onde no painel</dt>
+   <dd>Organização › “+ Novo webinar” e o editor do webinar (abas Agenda e Divulgação e links). Mensagens para a transmissão, para o chat ao vivo. Checklist por equipe › Performance operacional.</dd>
+  </dl>
+ </section>
+
+ <section class="pol-time">
+  <h4>Marketing</h4>
+  <p class="pol-papel">Produz e executa a divulgação.</p>
+  <dl>
+   <dt>O que faz</dt>
+   <dd>Monta o cronograma de divulgação de cada webinar, com uma peça por envio: data exata, horário previsto e a arte que será enviada. Envia convites e materiais antes e no dia do webinar, incluindo os envios nos grupos de WhatsApp. Registra cada disparo no WhatsApp com 2 a 3 dias de antecedência e clica no botão de aviso ao CS. Programa os lembretes de 7 dias, 1 dia e 1 hora antes. Reserva local e equipamentos, mantém a gravação ligada (audiovisual) e produz os cortes para redes sociais e blog.</dd>
+   <dt>Por quê</dt>
+   <dd>O time de CS precisa saber o dia e o horário de cada envio para se organizar. Peça sem data exata, horário ou arte não pode ser avisada.</dd>
+   <dt>Onde no painel</dt>
+   <dd>Organização › editor do webinar › Cronograma de divulgação. Os campos Link de acesso e Imagem de divulgação. A seção Envios nos grupos de WhatsApp. Checklist por equipe › Marketing.</dd>
+  </dl>
+ </section>
+
+ <section class="pol-time">
+  <h4>Gestão de produtos</h4>
+  <p class="pol-papel">Garante o conteúdo de produto.</p>
+  <dl>
+   <dt>O que faz</dt>
+   <dd>Indica apresentadores, temas e tópicos. Levanta os dados de mercado usados no webinar.</dd>
+   <dt>Por quê</dt>
+   <dd>O conteúdo precisa estar correto e atualizado com o produto.</dd>
+   <dt>Onde no painel</dt>
+   <dd>Campos Apresentadores e Briefing, no editor do webinar. Checklist por equipe › Gestão de produtos.</dd>
+  </dl>
+ </section>
+
+ <section class="pol-time">
+  <h4>Supervisão</h4>
+  <p class="pol-papel">Traz a visão do suporte.</p>
+  <dl>
+   <dt>O que faz</dt>
+   <dd>Sugere temas a partir dos chamados de suporte e indica apresentadores do suporte.</dd>
+   <dt>Por quê</dt>
+   <dd>Temas que respondem às dúvidas mais frequentes dos clientes ajudam a reduzir chamados.</dd>
+   <dt>Onde no painel</dt>
+   <dd>Briefing ou Observações, no editor do webinar. Checklist por equipe › Supervisão.</dd>
+  </dl>
+ </section>
+
+ <section class="pol-time">
+  <h4>Apresentadores</h4>
+  <p class="pol-papel">Preparam e conduzem a apresentação.</p>
+  <dl>
+   <dt>O que faz</dt>
+   <dd>Organizam os tópicos até 3 dias úteis antes da entrega do briefing. Quem apresenta pela primeira vez entrega roteiro. Montam os slides no template disponível no Slack. Conduzem a chamada para ação ao vivo e respondem às perguntas no final.</dd>
+   <dt>Por quê</dt>
+   <dd>Tópicos no prazo dão tempo para o Marketing produzir a divulgação e para a equipe revisar o conteúdo.</dd>
+   <dt>Onde no painel</dt>
+   <dd>Briefing, no editor do webinar. O prazo dos tópicos aparece calculado ao lado da data de entrega. Checklist por equipe › Apresentadores.</dd>
+  </dl>
+ </section>
+
+ <section class="pol-time">
+  <h4>Sucesso do Cliente (CS)</h4>
+  <p class="pol-papel">Fica ciente e leva o webinar à carteira de clientes.</p>
+  <dl>
+   <dt>O que faz</dt>
+   <dd>A liderança de Sucesso do Cliente recebe no Slack o aviso de cada envio nos grupos de WhatsApp, com dia e horário. Os responsáveis do CS recebem o pedido para avisar os gerentes de relacionamento, que compartilham o link de inscrição com os clientes. Os envios nos grupos de WhatsApp são feitos pelo Marketing, e não pelo CS.</dd>
+   <dt>Por quê</dt>
+   <dd>Os clientes ficam sabendo do webinar pelo gerente de relacionamento, e o CS consegue se organizar para os dias de envio.</dd>
+   <dt>Onde no painel</dt>
+   <dd>Avisos automáticos pelo Slack. Para consulta, a seção Envios nos grupos de WhatsApp, na aba Organização.</dd>
+  </dl>
+ </section>
+
+ <section class="pol-time">
+  <h4>Organizadores (Editores do painel)</h4>
+  <p class="pol-papel">Cuidam do painel e dos acessos.</p>
+  <dl>
+   <dt>O que faz</dt>
+   <dd>Mantêm o painel e a agenda pública atualizados. Registram as métricas de cada webinar na Visão geral. Concedem acesso de Colaborador ou Editor. Acompanham o registro de leitura desta política.</dd>
+   <dt>Por quê</dt>
+   <dd>Garantem que todos trabalhem com a mesma informação e que os resultados fiquem registrados.</dd>
+   <dt>Onde no painel</dt>
+   <dd>Aba Visão geral (só organizadores). Menu Compartilhar do painel. Registro de leitura, no painel.</dd>
+  </dl>
+ </section>
+
+ </div>
+
+ <h3>3. Prazos e alertas</h3>
+ <ul>
+  <li><b>Campos obrigatórios de cada webinar:</b> plataforma, apresentadores, cartão do Jira, briefing e data de entrega, link de acesso, imagem de divulgação, horário confirmado e status.</li>
+  <li><b>Alerta amarelo:</b> faltam de 7 a 4 dias e ainda há campo pendente. <b>Alerta vermelho:</b> faltam 3 dias ou menos. <b>“Atualizar status”:</b> a data passou e o webinar não foi marcado como Concluído.</li>
+  <li><b>Envios no WhatsApp:</b> “No prazo” quando registrado com 2 dias ou mais de antecedência, “Em cima da hora” com menos de 2 dias e “Pontual” quando registrado depois do horário. Envio pontual pode acontecer, mas deve ser exceção.</li>
+  <li><b>Tópicos do apresentador:</b> até 3 dias úteis antes da entrega do briefing.</li>
+  <li><b>Replay:</b> fica disponível no IXC Academy em até 7 dias depois da transmissão.</li>
+ </ul>
+
+ <h3>4. Avisos automáticos</h3>
+ <ul>
+  <li><b>Aviso aos gerentes de relacionamento:</b> no editor do webinar, marque “Pedir ao time do CS que avise a carteira de clientes ao salvar”. É preciso ter o link de acesso e a imagem da arte preenchidos. O pedido vai para os responsáveis do CS.</li>
+  <li><b>Aviso à liderança de CS:</b> na peça “Disparo no WhatsApp (comunidade)” do cronograma, clique no botão de aviso ao CS. É preciso ter data, horário e arte.</li>
+  <li>Os avisos saem de hora em hora, em dias úteis, das 8h às 19h. Cada aviso vai uma vez só. Se a data mudar depois do aviso, use “Avisar de novo”.</li>
+ </ul>
+
+ <h3>5. Acessos</h3>
+ <ul>
+  <li><b>Leitura:</b> todas as pessoas com quem o painel é compartilhado.</li>
+  <li><b>Colaborador:</b> edita webinars, cronograma de divulgação e checklist, e pede os avisos.</li>
+  <li><b>Editor:</b> além disso, envia arquivos de arte, vê a Visão geral e publica mudanças no painel. Só para quem organiza os webinars.</li>
+  <li><b>Quem não usa o Claude:</b> preenche a planilha “Cronograma de divulgação dos webinars” no Google Drive, e uma pessoa com acesso ao painel leva as informações para cá.</li>
+ </ul>
+
+ <h3>6. Confirmação de leitura</h3>
+ <p>Todas as pessoas que participam dos webinars devem ler esta política e confirmar a leitura no Painel de Webinars, no botão “Li e estou ciente”. A confirmação fica registrada com a data e a versão. Quando a política mudar, a versão muda e a confirmação é pedida de novo.</p>
+</div>
+ </div>
+ <div class="pol-pe"><a id="pol-painel" target="_blank" rel="noopener">Confirmar leitura no painel</a><p class="nota" style="margin:0;font-size:12px;color:var(--mute)">Só para a equipe: a confirmação fica registrada no Painel de Webinars, no Claude.</p></div>
+</div>
 <script>
 {
 const W=[{"data": "2026-07-15", "hora": "09:00", "hora_confirmada": true, "titulo": "Redes em Foco | Novas Funcionalidades e Atualizações Técnicas", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Fernando Pavão e Luan Huppes", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-08-12", "hora": "09:00", "hora_confirmada": true, "titulo": "Split Payment e Reforma Tributária: o que muda para a sua empresa a partir de agora", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Cristina Gross e Matheus Azevedo", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-09-16", "hora": "09:00", "hora_confirmada": true, "titulo": "Inmap | Da Retenção à Satisfação: como configurar e usar o Health Score no Inmap Sales", "plataforma": "YouTube", "publico": "Apenas clientes", "apresentadores": "Bruna Narcizo e Alexsandra Boita", "status": "Concluído", "link_acesso": "", "link": "https://www.youtube.com/live/iF-f8j-uQ8A"}, {"data": "2026-09-30", "hora": "09:00", "hora_confirmada": true, "titulo": "Cadu: Central de Atendimento do Usuário", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Gabriel Santos e Daniela", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-10-14", "hora": "09:00", "hora_confirmada": true, "titulo": "Como o IXC Assina e o IXC Provedor aceleram a entrada de novos assinantes", "plataforma": "YouTube", "publico": "Público", "apresentadores": "Lucas Pereira e Dhieizi", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-10-28", "hora": "09:00", "hora_confirmada": true, "titulo": "IXIA: Assistente de Inteligência Artificial do IXC Provedor", "plataforma": "YouTube", "publico": "Público", "apresentadores": "Alexandre e Julia", "status": "Concluído", "link_acesso": "", "link": ""}, {"data": "2026-11-11", "hora": "09:00", "hora_confirmada": true, "titulo": "Inmap Service | Região de Manutenção no Inmap Service - Tudo o que Você Precisa Saber", "plataforma": "YouTube", "publico": "Público", "apresentadores": "Camila Maas e Ezequiel", "status": "Concluído", "link_acesso": "https://lps.ixcprovedor.com.br/webinars/regiao-de-manutencao-inmap-service/", "link": ""}, {"data": "2026-11-25", "hora": "09:00", "hora_confirmada": true, "titulo": "Webinar Alloyal: Saia da guerra de preço: como fidelizar seus clientes sem depender de desconto", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Parceiros e Juliane Bee", "status": "Concluído", "link_acesso": "https://lps.ixcprovedor.com.br/webinars/2/", "link": ""}, {"data": "2026-12-04", "hora": "09:00", "hora_confirmada": true, "titulo": "Retrospectiva IXC Provedor", "plataforma": "Zoom", "publico": "Apenas clientes", "apresentadores": "Daniela Martinelli e Bruna Biecoski", "status": "Em andamento", "link_acesso": "https://lps.ixcprovedor.com.br/webinars/1/", "link": ""}, {"data": "2026-12-15", "hora": "09:00", "hora_confirmada": false, "titulo": "CBS e IBS no Simples Nacional: Entenda as mudanças da NT 2026.005", "plataforma": "YouTube", "publico": "Público", "apresentadores": "Cristina Gross e Charles Gonçalves", "status": "Para fazer", "link_acesso": "", "link": ""}, {"data": "2027-01-13", "hora": "09:00", "hora_confirmada": false, "titulo": "Domine o Modo Avançado do Query Builder", "plataforma": "", "publico": "", "apresentadores": "", "status": "Para fazer", "link_acesso": "", "link": ""}, {"data": "2027-03-10", "hora": "09:00", "hora_confirmada": false, "titulo": "Central de Ajuda do IXC Provedor", "plataforma": "", "publico": "", "apresentadores": "", "status": "", "link_acesso": "", "link": ""}];
@@ -334,6 +520,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(b.dataset.act==='ver'){const w=W.find(x=>x.id===id);S.vista='lista';S.filtro=passou(w)?'anteriores':'proximos';S.sel=id;render();$('#plan-lista').scrollIntoView({behavior:'smooth',block:'start'})}
  if(b.dataset.act==='mes'){const d=+b.dataset.d,t=hoje();S.mes=d?new Date(S.mes.getFullYear(),S.mes.getMonth()+d,1):new Date(t.getFullYear(),t.getMonth(),1);cal()}});
 render();
+
+{const q=document.getElementById('pol-quadro'),f=document.getElementById('pol-fab');document.getElementById('pol-painel').href=PAINEL;
+ const abre=v=>{q.hidden=!v;f.setAttribute('aria-expanded',v);if(v)document.getElementById('pol-fechar').focus()};
+ f.addEventListener('click',()=>abre(q.hidden));document.getElementById('pol-fechar').addEventListener('click',()=>{abre(false);f.focus()});
+ document.getElementById('pol-cheio').addEventListener('click',()=>q.classList.toggle('cheio'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q.hidden){abre(false);f.focus()}})}
 }
 </script>
 </body>
