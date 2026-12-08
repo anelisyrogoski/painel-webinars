@@ -1,0 +1,150 @@
+{
+  "versao_formato": 1,
+  "fuso_horario": "America/Sao_Paulo",
+  "webinars": [
+    {
+      "data": "2026-07-15",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Redes em Foco | Novas Funcionalidades e Atualizações Técnicas",
+      "plataforma": "Zoom",
+      "publico": "Apenas clientes",
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-08-12",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Split Payment e Reforma Tributária: o que muda para a sua empresa a partir de agora",
+      "plataforma": "Zoom",
+      "publico": "Apenas clientes",
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-09-16",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Inmap | Da Retenção à Satisfação: como configurar e usar o Health Score no Inmap Sales",
+      "plataforma": "YouTube",
+      "publico": "Apenas clientes",
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": "https://www.youtube.com/live/iF-f8j-uQ8A",
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-09-30",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Cadu: Central de Atendimento do Usuário",
+      "plataforma": "Zoom",
+      "publico": "Apenas clientes",
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-10-14",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Como o IXC Assina e o IXC Provedor aceleram a entrada de novos assinantes",
+      "plataforma": "YouTube",
+      "publico": "Público",
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-10-28",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "IXIA: Assistente de Inteligência Artificial do IXC Provedor",
+      "plataforma": "YouTube",
+      "publico": "Público",
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-11-11",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Inmap Service | Região de Manutenção no Inmap Service - Tudo o que Você Precisa Saber",
+      "plataforma": "YouTube",
+      "publico": "Público",
+      "link_inscricao": "https://lps.ixcprovedor.com.br/webinars/regiao-de-manutencao-inmap-service/",
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-11-25",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Webinar Alloyal: Saia da guerra de preço: como fidelizar seus clientes sem depender de desconto",
+      "plataforma": "Zoom",
+      "publico": "Apenas clientes",
+      "link_inscricao": "https://lps.ixcprovedor.com.br/webinars/2/",
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-12-04",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "Retrospectiva IXC Provedor",
+      "plataforma": "Zoom",
+      "publico": "Apenas clientes",
+      "link_inscricao": "https://lps.ixcprovedor.com.br/webinars/1/",
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Concluído"
+    },
+    {
+      "data": "2026-12-15",
+      "horario": "09:00",
+      "horario_confirmado": true,
+      "titulo": "CBS e IBS no Simples Nacional: Entenda as mudanças da NT 2026.005",
+      "plataforma": "YouTube",
+      "publico": "Público",
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Para fazer"
+    },
+    {
+      "data": "2027-01-13",
+      "horario": "09:00",
+      "horario_confirmado": false,
+      "titulo": "Domine o Modo Avançado do Query Builder",
+      "plataforma": null,
+      "publico": null,
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "Para fazer"
+    },
+    {
+      "data": "2027-03-10",
+      "horario": "09:00",
+      "horario_confirmado": false,
+      "titulo": "Central de Ajuda do IXC Provedor",
+      "plataforma": null,
+      "publico": null,
+      "link_inscricao": null,
+      "link_transmissao": null,
+      "link_gravacao": null,
+      "status": "A definir"
+    }
+  ]
+}
